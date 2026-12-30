@@ -1097,6 +1097,118 @@
             text-decoration: underline;
         }
 
+        /* ============ CARD INLINE PHOTOS (新增：经历卡片内嵌图片/证书) ============ */
+        .card-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .card-photo {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+        }
+        .card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 300ms ease;
+        }
+        .card-photo:hover img {
+            transform: scale(1.05);
+        }
+        .card-photo::after {
+            content: '🔍 点击放大';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 4px 0;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        .card-photo:hover::after {
+            opacity: 1;
+        }
+
+        /* ============ FILM / VIDEO SHOWCASE (新增：AI短剧) ============ */
+        .film-intro {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .film-intro strong {
+            color: var(--primary);
+        }
+        .film-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 600px) {
+            .film-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .film-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .film-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .film-card video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            display: block;
+            object-fit: contain;
+        }
+        .film-card-body {
+            padding: 12px 14px;
+        }
+        .film-card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .film-ep-no {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #fff;
+            background: var(--gradient-hero);
+            padding: 2px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+        .film-card-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
         /* ============ DEMO MODAL ============ */
         .demo-modal {
             position: fixed;
@@ -1491,6 +1603,20 @@
                     <a class="work-link" href="https://0425340.github.io/qianlijiangshantudongxiao/" target="_blank" rel="noopener">https://0425340.github.io/qianlijiangshantudongxiao/</a>
                 </div>
             </div>
+
+            <!-- 新增：AI 短剧作品（师从德国红点奖获得者创作） -->
+            <div class="certificates-section" id="filmShowcase">
+                <div class="section-header" style="margin:22px 0 14px;">
+                    <span class="section-icon">🎬</span>
+                    <div class="section-title-wrapper">
+                        <h3 class="section-title" style="font-size:1.05rem;">AI 短剧作品</h3>
+                        <span class="section-subtitle">AI Short Films</span>
+                    </div>
+                    <div class="section-line"></div>
+                </div>
+                <p class="film-intro">师从德国红点奖获得者系统学习 AI 短剧创作，以「九宫格分镜 + AI 生成 + 剪映成片」流程独立完成五集短剧，获导师最高认可。下方视频可直接点击播放。</p>
+                <div class="film-grid" id="filmGrid"></div>
+            </div>
         </section>
 
         <!-- Awards -->
@@ -1540,23 +1666,48 @@
                 name: '冯佳凝',
                 phone: '158-6674-3698',
                 email: ['shiwuning', 'qq.com'],
-                heroTags: ['AI + 化工', '英语演讲', '组织管理', '辩论思辨', '跨学科思维'],
+                heroTags: ['AI + 化工', '英语演讲', '组织管理', '辩论思辨', '跨学科思维', '满绩点', '机器人仿真国赛', 'AI短剧创作'],
                 highlights: [
-                    { number: '588', label: '高考总分·超特招线67分' },
                     { number: '139/150', label: '高考英语成绩' },
                     { number: '前5%', label: '外研社杯省级二等奖' },
-                    { number: '第1名', label: '推荐生考入章丘中学' },
                     { number: '2个月', label: '阿里AI训练师初级+高级' },
+                    { number: '4.0', label: '大一上期末·已考科目满绩点' },
+                    { number: '国三等奖', label: '第十九届RST机器人仿真大赛' },
+                    { number: '第2名', label: '校红歌会·主策划' },
+                    { number: '5集', label: '独立完成AI短剧·导师最高认可' },
                 ],
                 experienceTabs: [
                     { id: 'campus', label: '校园经历', items: [
-                        { title: '升旗仪式主持人及演讲者',
-                            meta: '章丘中学 · 2023.10',
-                            tags: ['主持', '演讲', '大型活动'],
+                        { title: '多重学生职务（班级 / 学院 / 校级）',
+                            meta: '上海电力大学 · 2026.09 - 至今',
+                            tags: ['班级组织委员', '学院赛事孵化部干事', '校组织部干事', '校海鸥社成员'],
                             bullets: [
-                                '担任校级大型升旗仪式主持人并参与主题演讲，覆盖全校师生3000+人，获校领导公开表扬',
-                                '独立撰写演讲稿并打磨5版，最终脱稿呈现，全程零失误',
-                                '结合校园热点设计演讲主题，增强师生互动与现场氛围'
+                                '班级组织委员：负责团日活动策划、班级凝聚力建设与消息传达，对接学院团委完成各项组织工作',
+                                '学院赛事孵化部干事：参与学科竞赛的挖掘、培育与孵化，协助推进赛事报名与项目打磨',
+                                '校组织部干事：参与校级团学组织工作，承担活动策划与组织协调任务',
+                                '校海鸥社成员：参与社团活动与志愿实践，拓展校园服务与社会实践视野',
+                                '多重学生工作锻炼出沟通协调、人员调度与突发情况处理能力'
+                            ] },
+                        { title: '校“一二·九”红歌会（主策划）',
+                            meta: '上海电力大学 · 2026.09 - 2026.12',
+                            tags: ['主策划', '从预赛到决赛', '校级第二名'],
+                            bullets: [
+                                '主导班级红歌会从预赛到决赛的创意构思与整体策划，负责曲目编排、舞台呈现与流程设计',
+                                '参与协调妆造风格与排练事宜，统筹团员分工、服装道具与彩排进度，确保多轮演出零失误',
+                                '最终在全校“传承 创新 奋进 发展”大型歌咏比赛中荣获二等奖（校级第二名）',
+                                '项目经历验证了从0到1的活动统筹、审美把控与团队协作能力'
+                            ],
+                            photos: [
+                                { src: '红歌会二等奖证书.jpg', alt: '红歌会校级二等奖证书' },
+                                { src: '红歌会现场.jpg', alt: '红歌会演出现场' }
+                            ] },
+                        { title: '红色研学项目（校级立项）',
+                            meta: '上海电力大学 · 2026',
+                            tags: ['项目统筹', '校级立项', '名列前茅'],
+                            bullets: [
+                                '作为主要策划人参与红色研学项目申报与执行，完成方案撰写、路线设计与调研框架搭建',
+                                '项目在校级立项评审中名列前茅，获得学院认可',
+                                '将组织策划能力与红色主题教育结合，体现出选题策划与落地推进能力'
                             ] },
                         { title: '元旦晚会总策划兼主持人',
                             meta: '章丘中学班级活动 · 2023.12',
@@ -1565,7 +1716,7 @@
                                 '统筹800元活动预算，拆分节目、服装、道具、音响四类支出，通过多供应商比价实现零超支',
                                 '主导节目招募与筛选，从20+报名中选出12个节目，协调排练场地与音响设备，跟进彩排2次，确保零事故',
                                 '设计晚会流程并担任主持人，现场观众80+人，互动环节参与率100%，会后匿名调查满意度达95%',
-                                '通过活动显著提升班级凝聚力，所在班级后续获评校级"优秀班集体"'
+                                '通过活动显著提升班级凝聚力，所在班级后续获评校级“优秀班集体”'
                             ] },
                         { title: '外研社杯全国中学生演讲比赛',
                             meta: '省级赛事 · 2024.03 - 2024.06',
@@ -1596,6 +1747,53 @@
                                 '持续关注人工智能前沿热点，包括AI for Science、分子模拟、过程优化与智能控制等方向',
                                 '以化工专业视角梳理AI在研发、生产、安全等场景的应用，建立跨学科知识地图'
                             ] },
+                        { title: '第十九届RST全国机器人及仿真技术大赛',
+                            meta: '个人赛 · 水中机器人仿真组-障碍竞速 · 2026.11',
+                            tags: ['水中机器人仿真', '上海市一等奖', '国赛三等奖'],
+                            bullets: [
+                                '以个人赛形式参赛并担任队长，代表上海电力大学参加第十九届先进机器人及仿真技术大赛（RST）',
+                                '围绕水中机器人仿真障碍竞速赛题，完成路径规划、控制策略调试与多轮仿真测试',
+                                '获上海赛区一等奖，并晋级国赛获三等奖，验证了算法调试与工程落地能力'
+                            ],
+                            photos: [
+                                { src: 'RST上海一等奖.jpg', alt: 'RST上海赛区一等奖证书' },
+                                { src: 'RST国赛三等奖.jpg', alt: 'RST国赛三等奖证书' }
+                            ] },
+                        { title: '首届化学创新实验设计大赛（答辩人）',
+                            meta: '上海电力大学 · 决赛二等奖 · 2026',
+                            tags: ['化学创新', '决赛二等奖', '答辩人'],
+                            bullets: [
+                                '作为团队答辩人参与首届化学创新实验设计大赛，负责研究成果的陈述与答辩',
+                                '在决赛现场完成方案讲解、评委提问应答与逻辑论证，助力团队获决赛二等奖',
+                                '锻炼了科研表达、临场应变与将专业内容转化为清晰陈述的能力'
+                            ],
+                            photos: [
+                                { src: '化学创新大赛答辩.jpg', alt: '化学创新实验设计大赛颁奖现场' }
+                            ] },
+                        { title: '副院长实验室基础学习',
+                            meta: '上海电力大学 · 2026 - 至今',
+                            tags: ['科研入门', '实验室学习', '专业基础'],
+                            bullets: [
+                                '进入本院副院长实验室开展基础学习，提前接触科研环境与研究方法',
+                                '在导师指导下熟悉实验室规范、基础实验操作与文献阅读方法',
+                                '将课堂知识与实际科研场景衔接，为后续AI与化工交叉方向研究打基础'
+                            ] },
+                        { title: 'AI短剧创作（师从德国红点奖获得者）',
+                            meta: '个人创作 · 2026',
+                            tags: ['AI短剧', '红点奖导师', '最高认可'],
+                            bullets: [
+                                '师从德国红点奖获得者系统学习AI短剧创作，掌握九宫格分镜、AI生成与剪辑成片的完整流程',
+                                '独立完成五集AI短剧，创作成果获导师最高认可',
+                                '作品已收录于本页“互动作品 - AI短剧作品”区，可直接点击播放'
+                            ] },
+                        { title: 'AI工具赋能学习与生活',
+                            meta: '日常实践 · 2026 - 至今',
+                            tags: ['WorkBuddy', 'ima', 'AI提效'],
+                            bullets: [
+                                '熟练运用WorkBuddy、ima等AI工具辅助资料检索、文档整理与知识管理，把AI当作“数字员工”',
+                                '用AI工具解决学习与生活中的实际问题，形成提问、拆解、验证的工作流',
+                                '持续探索AI在专业学习与内容创作中的落地方式'
+                            ] },
                     ]},
                 ],
                 skills: [
@@ -1619,23 +1817,31 @@
                     { title: '个人特质', icon: '✨', bars: [
                         { label: '跨学科思维', value: 90, note: 'AI+化工探索' },
                         { label: '快速学习能力', value: 88, note: '两个月考取AI证书' },
-                        { label: '团队协作与领导', value: 92, note: '班长/活动统筹' },
-                        { label: '辩论与演讲', value: 85, note: '市级辩论赛/省级演讲' },
+                        { label: '团队协作与领导', value: 92, note: '班长/组织委员/活动统筹' },
+                        { label: '辩论与演讲', value: 85, note: '市级辩论赛/省级演讲/大赛答辩' },
+                    ]},
+                    { title: 'AI工具与创作实践', icon: '🎬', bars: [
+                        { label: 'WorkBuddy / ima 等AI工具', value: 90, note: '学习生活提效·数字员工' },
+                        { label: 'AI短剧创作（九宫格分镜）', value: 85, note: '师从红点奖得主·获最高认可' },
+                        { label: '水中机器人仿真调试', value: 78, note: 'RST上海市一等奖/国赛三等奖' },
+                        { label: '科研基础与文献阅读', value: 72, note: '副院长实验室基础学习' },
                     ]},
                 ],
                 education: [
                     { title: '上海电力大学', meta: '化学工程与工艺 本科 · 2026.09 - 2030.06（预期）',
                         bullets: [
-                            '高考总分588，超山东省特招线67分；英语139/150',
-                            '关注AI与化工交叉方向，计划参与相关科研或创新项目',
-                            '高考后自学人工智能基础，考取阿里AI训练师初级、高级认证'
+                            '高考英语139/150',
+                            '大一上已考期末科目均满绩点；现任班级组织委员',
+                            '主策划校红歌会获校级第二名、红色研学项目校级立项名列前茅',
+                            '获第十九届RST机器人仿真大赛上海市一等奖、国赛三等奖，任首届化学创新实验设计大赛答辩人并获决赛二等奖',
+                            '进入本院副院长实验室开展基础学习；师从德国红点奖获得者学习AI短剧并获最高认可',
+                            '熟练运用WorkBuddy、ima等AI工具解决学习与生活问题'
                         ],
                         accent: true },
                     { title: '章丘中学', meta: '高中 · 2023.09 - 2026.06',
                         bullets: [
                             '高考英语139/150，语文116，生物87，物理83',
-                            '山东省优秀学生、连续三年校级三好学生、连续三年校级优秀学生干部',
-                            '高一以推荐生第一名考入章丘中学，在全校新生大会上作为新生代表发言，覆盖1000+人'
+                            '山东省优秀学生（省级综合荣誉）'
                         ],
                         accent: false },
                 ],
@@ -1644,16 +1850,29 @@
                     { name: '阿里人工智能训练师（高级）', date: '2026', img: '高级证书.jpg?v=2' },
                     { name: '外研社杯全国中学生演讲比赛山东省二等奖', date: '2024', img: '竞赛证书.jpg?v=2' },
                     { name: '山东省优秀学生（省级综合荣誉）', date: '2025', img: '省优秀学生.jpg?v=2' },
-                    { name: '校园辩论赛最佳辩手', date: '2024' },
-                    { name: '校级三好学生（连续三年）', date: '2023-2026' },
-                    { name: '校级优秀学生干部（连续三年）', date: '2023-2026' },
-                    { name: '高一推荐生第一名（章丘中学）', date: '2023' },
+                    { name: '第十九届RST机器人仿真大赛·上海赛区一等奖', date: '2026.11', img: 'RST上海一等奖.jpg' },
+                    { name: '第十九届RST机器人仿真大赛·国赛三等奖', date: '2026.11', img: 'RST国赛三等奖.jpg' },
+                    { name: '首届化学创新实验设计大赛决赛二等奖（答辩人）', date: '2026', img: '化学创新大赛答辩.jpg' },
+                    { name: '校“一二·九”红歌会二等奖（校级第二名）', date: '2026.12', img: '红歌会二等奖证书.jpg' },
+                    { name: '辩论赛班赛两场最佳辩手', date: '2026' },
                 ],
                 certificates: [
                     { src: '初级证书.jpg?v=2', caption: '阿里达摩院AI训练师初级证书' },
                     { src: '高级证书.jpg?v=2', caption: '阿里达摩院AI训练师高级证书' },
                     { src: '竞赛证书.jpg?v=2', caption: '外研社杯山东省二等奖证书' },
                     { src: '省优秀学生.jpg?v=2', caption: '山东省优秀学生证书（2025年）' },
+                    { src: 'RST上海一等奖.jpg', caption: 'RST机器人仿真大赛·上海赛区一等奖' },
+                    { src: 'RST国赛三等奖.jpg', caption: 'RST机器人仿真大赛·国赛三等奖' },
+                    { src: '红歌会二等奖证书.jpg', caption: '校“一二·九”红歌会二等奖证书' },
+                    { src: '化学创新大赛答辩.jpg', caption: '首届化学创新实验设计大赛·决赛二等奖' },
+                    { src: '红歌会现场.jpg', caption: '校红歌会演出现场' },
+                ],
+                films: [
+                    { no: '第一集', src: '剪映第一集.mp4', desc: 'AI短剧 · 第一集' },
+                    { no: '第二集', src: '第二集.mp4', desc: 'AI短剧 · 第二集' },
+                    { no: '第三集', src: '第三集.mp4', desc: 'AI短剧 · 第三集' },
+                    { no: '第四集', src: '第四集.mp4?v=2', desc: 'AI短剧 · 第四集' },
+                    { no: '第五集', src: '第五集.mp4?v=2', desc: 'AI短剧 · 第五集' },
                 ]
             };
 
@@ -1812,7 +2031,13 @@
             const expTabList = $('#expTabList');
             const expPanels = $('#expPanels');
 
-            resume.experienceTabs.forEach((tab, idx) => {
+            // 按自定义顺序渲染：项目经历在前（默认展示），校园经历在后
+            const expTabOrder = ['projects', 'campus'];
+            const orderedTabs = expTabOrder
+                .map(id => resume.experienceTabs.find(t => t.id === id))
+                .concat(resume.experienceTabs.filter(t => !expTabOrder.includes(t.id)))
+                .filter(Boolean);
+            orderedTabs.forEach((tab, idx) => {
                 const btn = document.createElement('button');
                 btn.className = 'tab-btn';
                 btn.setAttribute('role', 'tab');
@@ -1850,10 +2075,18 @@
                         bulletsHtml += '</ul>';
                         let tagsHtml = item.tags ? '<div class="card-tags">' + item.tags.map(t =>
                             '<span class="card-tag">' + t + '</span>').join('') + '</div>' : '';
+                        // 新增：卡片内嵌图片组（点击放大）
+                        let photosHtml = '';
+                        if (item.photos && item.photos.length) {
+                            photosHtml = '<div class="card-photos">' + item.photos.map(p =>
+                                '<div class="card-photo zoomable" data-zoom-src="' + p.src + '" data-zoom-alt="' + p.alt + '">' +
+                                '<img src="' + p.src + '" alt="' + p.alt + '" loading="lazy"></div>').join('') + '</div>';
+                        }
                         card.innerHTML = '<div class="card-title">' + item.title + '</div>' +
                             '<div class="card-meta">' + item.meta + '</div>' +
                             '<div class="card-desc">' + bulletsHtml + '</div>' + tagsHtml +
-                            (item.title.includes('济南市辩论赛') ? '<div class="debate-image-wrapper"><img src="辩论赛.jpg?v=2" alt="辩论赛合影" class="debate-card-img" loading="lazy"></div>' : '');
+                            (item.title.includes('济南市辩论赛') ? '<div class="debate-image-wrapper"><img src="辩论赛.jpg?v=2" alt="辩论赛合影" class="debate-card-img zoomable" data-zoom-src="辩论赛.jpg?v=2" data-zoom-alt="辩论赛合影" loading="lazy"></div>' : '') +
+                            photosHtml;
                         list.appendChild(card);
                     });
                     panel.appendChild(list);
@@ -1966,13 +2199,55 @@
                     const card = document.createElement('div');
                     card.className = 'certificate-card';
                     card.innerHTML = '<img src="' + cert.src + '" alt="' + cert.caption +
-                        '" class="certificate-img" loading="lazy"><div class="certificate-caption">' + cert.caption +
+                        '" class="certificate-img zoomable" data-zoom-src="' + cert.src + '" data-zoom-alt="' + cert.caption + '" loading="lazy"><div class="certificate-caption">' + cert.caption +
                         '</div>';
                     certificatesGrid.appendChild(card);
                 });
             } else {
                 $('#certificatesGallery').style.display = 'none';
             }
+
+            // ============ RENDER FILMS (新增：AI短剧) ============
+            const filmGrid = $('#filmGrid');
+            if (filmGrid && resume.films) {
+                const allVideos = [];
+                resume.films.forEach(f => {
+                    const card = document.createElement('div');
+                    card.className = 'film-card';
+                    card.innerHTML =
+                        '<video controls preload="metadata" playsinline src="' + f.src + '"></video>' +
+                        '<div class="film-card-body">' +
+                        '<div class="film-card-title"><span class="film-ep-no">' + f.no + '</span>AI 短剧</div>' +
+                        '<div class="film-card-desc">' + f.desc + '</div>' +
+                        '</div>';
+                    const video = card.querySelector('video');
+                    allVideos.push(video);
+                    // 互斥播放：某一集开始播放时，暂停其余所有集
+                    video.addEventListener('play', () => {
+                        allVideos.forEach(v => {
+                            if (v !== video && !v.paused) v.pause();
+                        });
+                    });
+                    filmGrid.appendChild(card);
+                });
+            }
+
+            // ============ IMAGE ZOOM (新增：点击放大预览) ============
+            hoverOverlay.style.pointerEvents = 'auto';
+            hoverOverlay.style.cursor = 'zoom-out';
+            hoverOverlay.addEventListener('click', () => {
+                hoverOverlay.style.display = 'none';
+                hoverImg.src = '';
+            });
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('.zoomable');
+                if (target) {
+                    e.stopPropagation();
+                    hoverImg.src = target.dataset.zoomSrc || target.src;
+                    hoverImg.alt = target.dataset.zoomAlt || '';
+                    hoverOverlay.style.display = 'flex';
+                }
+            });
 
             // ============ PRINT ============
             $('#printBtn').addEventListener('click', () => {
